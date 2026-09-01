@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/heart/heart.png" id="1_heart"]
+[ext_resource type="Shader" path="res://src/heart/heart_wriggle.gdshader" id="2_shader"]
+[ext_resource type="Script" path="res://src/heart/heart.gd" id="3_script"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_heart"]
+shader = ExtResource("2_shader")
+shader_parameter/progress_intensity = 0.0
+shader_parameter/pulse_amount = 0.0
+
+[node name="Heart" type="TextureRect"]
+custom_minimum_size = Vector2(256, 256)
+offset_right = 256.0
+offset_bottom = 256.0
+mouse_filter = 2
+material = SubResource("ShaderMaterial_heart")
+texture = ExtResource("1_heart")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_script")

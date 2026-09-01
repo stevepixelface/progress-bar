@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://0q5hbi8nyamr"]
+
+[ext_resource type="Script" uid="uid://cb842m8g8f8pa" path="res://src/game/game.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://src/heart/heart.tscn" id="2_heart"]
+[ext_resource type="PackedScene" path="res://src/progress_bar/animated_progress_bar.tscn" id="3_bar"]
+[ext_resource type="PackedScene" path="res://src/fx/blood_splatter_burst.tscn" id="4_burst"]
+[ext_resource type="AudioStream" uid="uid://dsiy8vr1i0si8" path="res://assets/audio/sfx/blood_frenzy_hit.wav" id="5_hit"]
+[ext_resource type="AudioStream" uid="uid://bg41rckgu2dyn" path="res://assets/audio/sfx/blood_frenzy_burst.wav" id="6_burst_audio"]
+
+[node name="Game" type="Control" unique_id=1864759400]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="ShakeRoot" type="Control" parent="." unique_id=1634890143]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="ShakeRoot" unique_id=1099037692]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.101961, 0.101961, 0.101961, 1)
+
+[node name="Heart" parent="ShakeRoot" unique_id=667494901 instance=ExtResource("2_heart")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -208.0
+offset_right = 128.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedProgressBar" parent="ShakeRoot" unique_id=64362940 instance=ExtResource("3_bar")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = 120.0
+offset_right = 260.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BloodSplatterBurst" parent="ShakeRoot" unique_id=1197043460 instance=ExtResource("4_burst")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="HitAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1368909621]
+unique_name_in_owner = true
+stream = ExtResource("5_hit")
+max_polyphony = 4
+
+[node name="BurstAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=16668227]
+unique_name_in_owner = true
+stream = ExtResource("6_burst_audio")
